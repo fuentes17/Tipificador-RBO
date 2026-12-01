@@ -273,7 +273,7 @@ function handleMotivo() {
         "none"
       );
       toggleDisplay(
-        ["#Titular", "#intentos", "#Formatod", "#Motiv", "#cambio","#footer"],
+        ["#Titular", "#intentos", "#Formatod", "#Motiv", "#cambio","#footer","#IDnum"],
         "block"
       );
       setInnerHTML("#inte", "Quiebres Técnicos");
@@ -318,16 +318,17 @@ function handleMotivo() {
       document.querySelector("#FD").checked = false;
       break;
 
-    case "4":
-        handleNoContacto(int, tecn);
-        toggleDisplay(
-          ["#Formatod", "#footer1", "#Fecgaws","#Cdire","#intentos", "#tec", "#TipoPredio"],
-          "none"
-        );
-        toggleDisplay(["#Titular", "#Musuariod", "#fecha"], "block");
-        setInnerHTML("#Musuario", "Se registra agenda tentativa para proceder a suspender nuevamente la orden");
-        document.querySelector("#FD").checked = false;
-        break;
+   case "4":
+
+      setInnerHTML("#Musuario", "Solicita devolver la llamada para validar información de agenda.");
+      setBackgroundColor("rgb(255, 126, 5)");
+
+      toggleDisplay(
+        ["#MoQuiebre", "#fecha", "#Cdire", "#TipoPredio"],
+        "none"
+      );
+      toggleDisplay(["#Titular", "#Fecgaws","#Musuariod"], "block");
+      break;
   }
 }
 
@@ -349,7 +350,8 @@ function handleMotivoChat() {
           "#TipoPredio",
           "#direco", 
           "#Formato",
-          "#AgIncu"
+          "#AgIncu",
+          "#IDnum"
         ],
         "none"
       );
@@ -415,6 +417,7 @@ function handleMotivoChat() {
 function handleNoContacto(inten, tecn) {
   setInnerHTML("#inte", "6 INTENTOS");
   if (inten && !tecn) {
+    setBackgroundColor("#FF0000");
     setInnerHTML("#TC", "COMENTARIOS TECNICO");
     toggleDisplay(["#MoQuiebre", "#tec"], "block");
     toggleDisplay(["#MotivoTec", "#Musuariod"], "none");
@@ -494,6 +497,165 @@ function resetearFormularios() {
   }
 }
 
+
+function CopiarChat() {
+  const valor1 = document.querySelector("#Motivo1").value;
+  const NumT = document.getElementById("NumTitular").value.replace("57", "");
+  const NomT = document.getElementById("NomTitular").value;
+  const mq = document.getElementById("exampleDataList").value;
+  let MotUsuario = document.getElementById("Musuario").value;
+  const Fecha = formatearFecha(document.getElementById("Fecha").value);
+  const Franja = document.getElementById("Franja").value;
+  const firma = document.getElementById("FirmaAgent").value;
+  const time = formatearFecha(document.getElementById("Fecha2").value).replace("T", " a las ");
+  const f = new Date().toLocaleDateString();
+  const direr = document.getElementById("dir").checked;
+  const predio = document.getElementById("predio").value;
+  const pisos = document.getElementById("Cantpi").value;
+  const contadores = document.getElementById("Cantco").value;
+  const inten = document.getElementById("inten").checked;
+
+  let texto = ""
+  let aler = ""
+
+
+const camposllenos=contiene(MotUsuario,"XXXX") ? "0" : "1";
+
+if (NumT && NomT || valor1 == "3" || inten ) {
+  
+
+
+  // Corregimos la obtención del número adicional
+  const contador = 1; // Asegúrate de que el contador está inicializado en tu código
+  const NumAdicionalID = `NumAdicional${contador}`; // Formamos el ID dinámico
+  const NumTa = document.getElementById(NumAdicionalID)
+    ? document.getElementById(NumAdicionalID).value
+    : ""; // Obtenemos el valor del número adicional si existe
+
+
+  // Manejo de suspensiones
+
+
+
+  switch (valor1) {
+
+    case "1":
+
+
+      if (Fecha) {
+        texto = `EVA-RESCATE BO Se realiza interacción con la titular ${NomT} al número ${NumT} ${MotUsuario}, `;
+        if (NumTa) {
+          texto += `se agrega número adicional ${NumTa} `;
+        }
+
+
+        if (predio !== "NO CONFIRMA" && predio !== "Tipo de Predio") {
+          if (predio == "CASA") {
+            texto += `indica que es una casa de barrio sin administración, `;
+
+          } else if (predio == "CONJUNTO(casas)") {
+            texto += `indica que es un conjunto de casas, `;
+          } else if (predio == "CONJUNTO(torres)") {
+            texto += `indica que es un conjunto de torres, `;
+          } else {
+            texto += `indica que es un ${predio}, `;
+          }
+        }
+
+        if (pisos !== "NO CONFIRMA" && pisos !== "Cant Pisos") {
+          if (pisos == "1") {
+            texto += `con ${pisos} piso, `;
+          } else {
+            texto += `con ${pisos} pisos, `;
+          }
+
+
+
+        }
+
+         if (contadores !== "NO CONFIRMA" && contadores !== "Cant Contadores") {
+          if (contadores == "Compartidos") {
+            texto += `con Contadores ${contadores},`;
+          } else {
+            texto += `con Contadores ${contadores},`;
+          }
+
+        }
+        texto += ` Se procede a agendar para el día ${Fecha} en la franja ${Franja} GESTIÓN REALIZADA POR CHAT EVA GESTIONA ${firma}`;
+
+
+
+  to(NomT+NumT,"1");
+
+        
+      } else {
+        aler = "Escoja Fecha de Agenda"
+      }
+      break;
+    case "2":
+      if (mq) {
+
+
+      
+   texto = `QC - ${mq} Se realiza interacción con la titular ${NomT} al número ${NumT} ${MotUsuario}, se procede a cancelar orden GESTIÓN REALIZADA POR CHAT EVA GESTIONA ${firma}`;
+        to(NomT+NumT,"cancelar")
+      } else {
+        aler = "Escoja Motivo De Quiebre"
+      }
+
+ 
+ 
+
+      break;
+
+    case "3":
+      if (Fecha) {
+        texto = `PROYECTO EVA - Se realiza gestión interna. Se deja agenda inicial para el día ${Fecha} en la franja ${Franja}`;
+
+        if (direr) {
+          texto += ` ${MotUsuario},`;
+        }
+        texto += ` Gestionado por ${firma}`;
+        document.getElementById("fe1").value = document.getElementById("Fecha").value
+        document.getElementById("fra").value = Franja
+                to(texto,"1");
+
+      } else {
+        aler = "Escoja Fecha de Agenda"
+
+      }
+
+      break;
+
+    case "4":
+
+      texto = `PROYECTO EVA - Compromiso de llamada - Titular ${NomT} Indica que nos comuniquemos el día ${time}. OBSERVACION: Solicita devolver la llamada para validar información de agenda. Gestiona ${firma} ${f}`;
+      document.getElementById("Fechas").value = document.getElementById("Fecha2").value
+      break;
+    default:
+      aler = "Escoja Motivo"
+
+      break;
+  }
+
+  if (camposllenos=="1") {
+     texto = texto.replaceAll(/[()?¿#:+*]/g, "")
+  copiarYAlertar(texto);
+  if (aler) {
+      alertaSencilla("sencilla",aler,"","info")
+  }
+
+  } else {
+    alertaSencilla("","Favor LLenar Campos Solicitados","COLOCAR INFORMACION EN LAS XXXX","info")
+  }
+
+ } else {
+    alertaSencilla("","Favor LLenar Campos Solicitados","Nombre y numero telefonico","info")
+}
+
+}
+
+
 function CopiarLLamada() {
   const valor = document.querySelector("#Motivo").value;
   const tecn = document.getElementById("TEC").checked;
@@ -504,7 +666,7 @@ function CopiarLLamada() {
   const mq = document.getElementById("exampleDataList").value;
   const mq1 = document.getElementById("exampleDataList1").value;
   const MotUsuario = document.getElementById("Musuario").value;
-  const Fecha = document.getElementById("Fecha").value;
+  const Fecha = formatearFecha(document.getElementById("Fecha").value);
   const Franja = document.getElementById("Franja").value;
   const fecha = new Date().toLocaleDateString();
   const firma = document.getElementById("FirmaAgent").value;
@@ -512,6 +674,8 @@ function CopiarLLamada() {
   const pisos = document.getElementById("Cantpi").value;
   const contadores = document.getElementById("Cantco").value;
   incumplimiento = document.getElementById("incu").value;
+  const time = formatearFecha(document.getElementById("Fecha2").value).replace("T", " a las ");
+  const numInt = document.getElementById("IntID").value;
 
 
   let texto = ""
@@ -567,7 +731,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
   if (incumplimiento != "1") {
   texto += `${incumplimiento}`
   }
-          texto += `Se marca al número ${NumT} titular ${NomT} ${MotUsuario} `;
+          texto += `Se marca al número ${NumT} con la INTERACTION ID ${numInt}, titular ${NomT} ${MotUsuario} `;
 
           if (NumTa) {
             texto += `, se agrega número adicional ${NumTa} `;
@@ -625,7 +789,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           }
 
 
-          texto += `titular ${NomT} ${MotUsuario} `
+          texto += `con la INTERACTION ID ${numInt} titular ${NomT} ${MotUsuario} `
 
 
           if (predio !== "NO CONFIRMA" && predio !== "Tipo de Predio") {
@@ -677,7 +841,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
             if (NumTa) {
               texto += ` No contesta, se marca al número ${NumTa}`;
             }
-            texto += ` titular ${NomT} se realizan 6 intentos de llamada no contesta se cancela orden bajo autorización de supervisor`;
+            texto += ` con la INTERACTION ID ${numInt} titular ${NomT} se realizan 6 intentos de llamada no contesta se cancela orden bajo autorización de supervisor`;
 
             to(texto,"cancelar");
             if (tecn) {
@@ -696,30 +860,29 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           if (NumTa) {
             texto += `No contesta, se marca al número ${NumTa} `;
           }
-          texto += ` titular ${NomT} ${MotUsuario} Gestiona ${firma} ${fecha}.`;
+          texto += `con la INTERACTION ID ${numInt} titular ${NomT} ${MotUsuario} Gestiona ${firma} ${fecha}.`;
         } else {
           texto = `Se marca al número ${NumT} `;
           if (NumTa) {
             texto += `No contesta, se marca al número ${NumTa} `;
           }
-          texto += ` titular ${NomT} no contesta Gestiona ${firma} ${fecha}.`;
+          texto += ` con la INTERACTION ID ${numInt}  titular ${NomT} no contesta Gestiona ${firma} ${fecha}.`;
         }
         break;
 
 
 
         case "4":
-          if (Fecha) {
-            texto = `Se marca al número ${NumT} titular ${NomT} ${MotUsuario} `; 
-            if (NumTa) {
-              texto += `, se agrega número adicional ${NumTa} `;
-            }
-            texto += `se agenda para el día ${Fecha} en la franja ${Franja} Gestiona ${firma} ${fecha}`;
-          } else {
-            aler = "Escoja Fecha de Agenda"
+
+        texto = `Se marca al número ${NumT} `;
+
+          if (NumTa) {
+            texto += `No contesta, se marca al número ${NumTa} `;
           }
+        texto += `con la INTERACTION ID ${numInt} Titular ${NomT} Indica que nos comuniquemos el día ${time}. ${MotUsuario} Gestiona ${firma} ${fecha}`;
+       document.getElementById("Fechas").value = document.getElementById("Fecha2").value
+      break;
           
-        break;
       default:
         aler = "Escoja Motivo"
         break;
@@ -1219,162 +1382,7 @@ function getPartOfDay(d) {
 
 }
 
-function CopiarChat() {
-  const valor1 = document.querySelector("#Motivo1").value;
-  const NumT = document.getElementById("NumTitular").value.replace("57", "");
-  const NomT = document.getElementById("NomTitular").value;
-  const mq = document.getElementById("exampleDataList").value;
-  let MotUsuario = document.getElementById("Musuario").value;
-  const Fecha = formatearFecha(document.getElementById("Fecha").value);
-  const Franja = document.getElementById("Franja").value;
-  const firma = document.getElementById("FirmaAgent").value;
-  const time = document.getElementById("Fecha2").value.replace("T", " a las ");
-  const f = new Date().toLocaleDateString();
-  const direr = document.getElementById("dir").checked;
-  const predio = document.getElementById("predio").value;
-  const pisos = document.getElementById("Cantpi").value;
-  const contadores = document.getElementById("Cantco").value;
-  const inten = document.getElementById("inten").checked;
 
-  let texto = ""
-  let aler = ""
-
-
-const camposllenos=contiene(MotUsuario,"XXXX") ? "0" : "1";
-
-if (NumT && NomT || valor1 == "3" || inten ) {
-  
-
-
-  // Corregimos la obtención del número adicional
-  const contador = 1; // Asegúrate de que el contador está inicializado en tu código
-  const NumAdicionalID = `NumAdicional${contador}`; // Formamos el ID dinámico
-  const NumTa = document.getElementById(NumAdicionalID)
-    ? document.getElementById(NumAdicionalID).value
-    : ""; // Obtenemos el valor del número adicional si existe
-
-
-  // Manejo de suspensiones
-
-
-
-  switch (valor1) {
-
-    case "1":
-
-
-      if (Fecha) {
-        texto = `EVA-RESCATE BO Se realiza interacción con la titular ${NomT} al número ${NumT} ${MotUsuario}, `;
-        if (NumTa) {
-          texto += `se agrega número adicional ${NumTa} `;
-        }
-
-
-        if (predio !== "NO CONFIRMA" && predio !== "Tipo de Predio") {
-          if (predio == "CASA") {
-            texto += `indica que es una casa de barrio sin administración, `;
-
-          } else if (predio == "CONJUNTO(casas)") {
-            texto += `indica que es un conjunto de casas, `;
-          } else if (predio == "CONJUNTO(torres)") {
-            texto += `indica que es un conjunto de torres, `;
-          } else {
-            texto += `indica que es un ${predio}, `;
-          }
-        }
-
-        if (pisos !== "NO CONFIRMA" && pisos !== "Cant Pisos") {
-          if (pisos == "1") {
-            texto += `con ${pisos} piso, `;
-          } else {
-            texto += `con ${pisos} pisos, `;
-          }
-
-
-
-        }
-
-         if (contadores !== "NO CONFIRMA" && contadores !== "Cant Contadores") {
-          if (contadores == "Compartidos") {
-            texto += `con Contadores ${contadores},`;
-          } else {
-            texto += `con Contadores ${contadores},`;
-          }
-
-        }
-        texto += ` Se procede a agendar para el día ${Fecha} en la franja ${Franja} GESTIÓN REALIZADA POR CHAT EVA GESTIONA ${firma}`;
-
-
-
-  to(NomT+NumT,"1");
-
-        
-      } else {
-        aler = "Escoja Fecha de Agenda"
-      }
-      break;
-    case "2":
-      if (mq) {
-
-
-      
-   texto = `QC - ${mq} Se realiza interacción con la titular ${NomT} al número ${NumT} ${MotUsuario}, se procede a cancelar orden GESTIÓN REALIZADA POR CHAT EVA GESTIONA ${firma}`;
-        to(NomT+NumT,"cancelar")
-      } else {
-        aler = "Escoja Motivo De Quiebre"
-      }
-
- 
- 
-
-      break;
-
-    case "3":
-      if (Fecha) {
-        texto = `PROYECTO EVA - Se realiza gestión interna. Se deja agenda inicial para el día ${Fecha} en la franja ${Franja}`;
-
-        if (direr) {
-          texto += ` ${MotUsuario},`;
-        }
-        texto += ` Gestionado por ${firma}`;
-        document.getElementById("fe1").value = document.getElementById("Fecha").value
-        document.getElementById("fra").value = Franja
-                to(texto,"1");
-
-      } else {
-        aler = "Escoja Fecha de Agenda"
-
-      }
-
-      break;
-
-    case "4":
-
-      texto = `PROYECTO EVA - Compromiso de llamada - Titular ${NomT} Indica que nos comuniquemos el día ${time}. OBSERVACION: Solicita devolver la llamada para validar información de agenda. Gestiona ${firma} ${f}`;
-      document.getElementById("Fechas").value = document.getElementById("Fecha2").value
-      break;
-    default:
-      aler = "Escoja Motivo"
-
-      break;
-  }
-
-  if (camposllenos=="1") {
-     texto = texto.replaceAll(/[()?¿#:+*]/g, "")
-  copiarYAlertar(texto);
-  if (aler) {
-      alertaSencilla("sencilla",aler,"","info")
-  }
-
-  } else {
-    alertaSencilla("","Favor LLenar Campos Solicitados","COLOCAR INFORMACION EN LAS XXXX","info")
-  }
-
- } else {
-    alertaSencilla("","Favor LLenar Campos Solicitados","Nombre y numero telefonico","info")
-}
-
-}
 
 
 // Cambio de ID para boton Tipificar
