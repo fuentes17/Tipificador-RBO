@@ -731,11 +731,20 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
   if (incumplimiento != "1") {
   texto += `${incumplimiento}`
   }
-          texto += `Se marca al número ${NumT} con la INTERACTION ID ${numInt}, titular ${NomT} ${MotUsuario} `;
+          texto += `Se marca al número ${NumT} `;
+
+         
 
           if (NumTa) {
             texto += `, se agrega número adicional ${NumTa} `;
           }
+
+           if (numInt) {
+            texto += `con la INTERACTION ID ${numInt},`;
+          }
+
+          texto +=`titular ${NomT} ${MotUsuario} `
+
           if (predio !== "NO CONFIRMA" && predio !== "Tipo de Predio") {
             if (predio == "CASA") {
               texto += `indica que es una casa de barrio sin administración, `;
@@ -787,9 +796,11 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           if (NumTa) {
             texto += `No contesta, se marca al número ${NumTa} `;
           }
+  if (numInt) {
+            texto += `con la INTERACTION ID ${numInt},`;
+          }
 
-
-          texto += `con la INTERACTION ID ${numInt} titular ${NomT} ${MotUsuario} `
+          texto += ` titular ${NomT} ${MotUsuario} `
 
 
           if (predio !== "NO CONFIRMA" && predio !== "Tipo de Predio") {
@@ -841,7 +852,11 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
             if (NumTa) {
               texto += ` No contesta, se marca al número ${NumTa}`;
             }
-            texto += ` con la INTERACTION ID ${numInt} titular ${NomT} se realizan 6 intentos de llamada no contesta se cancela orden bajo autorización de supervisor`;
+
+              if (numInt) {
+            texto += `con la INTERACTION ID ${numInt},`;
+          }
+            texto += ` titular ${NomT} se realizan 6 intentos de llamada no contesta se cancela orden bajo autorización de supervisor`;
 
             to(texto,"cancelar");
             if (tecn) {
@@ -879,7 +894,11 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           if (NumTa) {
             texto += `No contesta, se marca al número ${NumTa} `;
           }
-        texto += `con la INTERACTION ID ${numInt} Titular ${NomT} Indica que nos comuniquemos el día ${time}. ${MotUsuario} Gestiona ${firma} ${fecha}`;
+
+            if (numInt) {
+            texto += `con la INTERACTION ID ${numInt},`;
+          }
+        texto += ` Titular ${NomT} Indica que nos comuniquemos el día ${time}. ${MotUsuario} Gestiona ${firma} ${fecha}`;
        document.getElementById("Fechas").value = document.getElementById("Fecha2").value
       break;
           
