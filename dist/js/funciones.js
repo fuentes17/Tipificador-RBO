@@ -875,13 +875,24 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           if (NumTa) {
             texto += `No contesta, se marca al número ${NumTa} `;
           }
-          texto += `con la INTERACTION ID ${numInt} titular ${NomT} ${MotUsuario} Gestiona ${firma} ${fecha}.`;
+           if (numInt) {
+            texto += `con la INTERACTION ID ${numInt},`;
+          }
+          
+          
+          
+          texto +=`titular ${NomT} ${MotUsuario} Gestiona ${firma} ${fecha}.`;
         } else {
           texto = `Se marca al número ${NumT} `;
           if (NumTa) {
             texto += `No contesta, se marca al número ${NumTa} `;
           }
-          texto += ` con la INTERACTION ID ${numInt}  titular ${NomT} no contesta Gestiona ${firma} ${fecha}.`;
+            if (numInt) {
+            texto += `con la INTERACTION ID ${numInt},`;
+          }
+          
+          
+         texto += `titular ${NomT} no contesta Gestiona ${firma} ${fecha}.`;
         }
         break;
 
@@ -1011,16 +1022,16 @@ function TextoPlantilla() {
   const nomagent = document.getElementById("NomAgent").value;
   document.getElementById(
     "saludo"
-  ).textContent = `Hola 👋 ${getPartOfDay("saludo")} soy ${nomagent} de Telefónica Movistar, estoy encargado de validar tu caso Permítame un momento por favor`;
+  ).textContent = `Hola 👋 ${getPartOfDay("saludo")} soy ${nomagent} Asesor de TIGO, estoy encargado de validar tu caso Permítame un momento por favor`;
   document.getElementById(
     "despedida"
-  ).textContent = `Fue un gusto atenderte, gracias por usar nuestro chat de Movistar 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
+  ).textContent = `Fue un gusto atenderte, gracias por usar nuestro chat 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
 ⦁	📞 Línea nacional: 018000911008 
 ⦁	💬 WhatsApp: 3152333333 (opción 4 – Ventas)
 Recuerda que te atendió ${nomagent} que tengas ${getPartOfDay("despedida")}`;
   document.getElementById(
     "despedidasinr"
-  ).textContent = `Pedimos disculpas por no haber podido atender tu solicitud mediante este chat, pero programaremos una llamada para poder resolver todas tus dudas! Gracias por utilizar nuestro chat de Movistar. Ten en cuenta que para cualquier duda te puedes comunicar a la línea nacional 018000911008 o al chat de WhatsApp 3152333333. Recuerda que te atendió ${nomagent} Que tengas ${getPartOfDay("despedida")}`;
+  ).textContent = `Pedimos disculpas por no haber podido atender tu solicitud mediante este chat, pero programaremos una llamada para poder resolver todas tus dudas! Gracias por utilizar nuestro chat. Ten en cuenta que para cualquier duda te puedes comunicar a la línea nacional 018000911008 o al chat de WhatsApp 3152333333. Recuerda que te atendió ${nomagent} Que tengas ${getPartOfDay("despedida")}`;
 }
 
 function CopiarPlantilla(textoid) {
@@ -1050,15 +1061,15 @@ txt=""
 
 
 if (planUsuario === "CANCELA OTRO OPERADOR") {
-        document.getElementById("Musuario").value = `Indica que el asesor le informo que cancelaba el servicio con el otro operador se le informa que estos procesos no están permitido realizarlo los asesores de movistar ya que algunos servicios manejan clausulas de permanencia por lo cual este proceso lo debe realizar el titular del servicio se le indica que si desea puede confirmar el proceso de cancelación o iniciar el proceso de cancelación con su operador actual mientras se puede agendar el servicio para que el titular realice el proceso `;
+        document.getElementById("Musuario").value = `Indica que el asesor le informo que cancelaba el servicio con el otro operador se le informa que estos procesos no están permitido realizarlo los asesores ya que algunos servicios manejan clausulas de permanencia por lo cual este proceso lo debe realizar el titular del servicio se le indica que si desea puede confirmar el proceso de cancelación o iniciar el proceso de cancelación con su operador actual mientras se puede agendar el servicio para que el titular realice el proceso `;
       } else if (planUsuario === "APPS_STREAM") {
 
        if (planSistema === "APP MTV 9" || planSistema === "APP MTV 74") {
         document.getElementById("Musuario").value = `indica que no solicito el servicio de ${planSistema}, se objeta `;
       } else if (planSistema === "LINEA MOVIL") {
-        document.getElementById("Musuario").value = `Indica que solicito el servicio de la línea móvil incluida dentro del plan solicitando el servicio de movistar total se le informa que la línea móvil no se encuentra dentro del plan pero lo puede solicitar después de la instalación del servicio al área comercial o un centro de experiencia `;
+        document.getElementById("Musuario").value = `Indica que solicito el servicio de la línea móvil incluida dentro del plan solicitando el servicio total se le informa que la línea móvil no se encuentra dentro del plan pero lo puede solicitar después de la instalación del servicio al área comercial o un centro de experiencia `;
         } else if (planSistema === "VS") {
-        document.getElementById("Musuario").value = `Indica que solicito el servicio de XXXX pero en la orden viene el servicio de XXXX se le indica que después de la instalación del plan puede solicitar el servicio deseado por medio de la aplicación Mi Movistar o solicitarla al área comercial`;
+        document.getElementById("Musuario").value = `Indica que solicito el servicio de XXXX pero en la orden viene el servicio de XXXX se le indica que después de la instalación del plan puede solicitar el servicio deseado por medio de la aplicación o solicitarla al área comercial`;
         } else {
         document.getElementById("Musuario").value = `Indica que solicito el servicio de ${planSistema} incluido en la oferta se le informa que el servicio no se encuentra activo dentro del plan actual pero lo puede activar después de la instalación del servicio por medio de la aplicación Mi Movistar o solicitarla al área comercial `;
         }
@@ -1187,7 +1198,7 @@ if (planUsuario === "CANCELA OTRO OPERADOR") {
     document.getElementById("Motivo1").dispatchEvent(new Event('change'))
   } else if (textoid == "despedidaagenda") {
     if (fe1 && nomagent) {
-      txt = `Lamentamos no haber podido continuar la validación mediante este chat, la orden sigue programada para el día ${fe1} en la franja ${fra}. ✅Gracias por utilizar nuestro chat de Movistar. Ten en cuenta que para cualquier duda te puedes comunicar a la línea nacional 018000911008 o al chat de WhatsApp 3152333333. Recuerda que te atendió ${nomagent}. Que tengas ${getPartOfDay("despedida")}`;
+      txt = `Lamentamos no haber podido continuar la validación mediante este chat, la orden sigue programada para el día ${fe1} en la franja ${fra}. ✅Gracias por utilizar nuestro chat. Ten en cuenta que para cualquier duda te puedes comunicar a la línea nacional 018000911008 o al chat de WhatsApp 3152333333. Recuerda que te atendió ${nomagent}. Que tengas ${getPartOfDay("despedida")}`;
       document.getElementById("fe1").value = "yyyy-MM-dd";
       document.getElementById("fra").value = "";
     } else if (!fe1) {
@@ -1209,7 +1220,7 @@ if (planUsuario === "CANCELA OTRO OPERADOR") {
     const time1 = document.getElementById("Fechas").value.replace("T", " a las ")
 
 
-    txt = `Muy amable por la información, procederemos a programarte la llamada para el ${time1} 📲 Gracias por utilizar nuestro chat de Movistar. Ten en cuenta que para cualquier duda te puedes comunicar a la línea nacional 018000911008 o al chat de WhatsApp 3152333333. Recuerda que te atendió ${nomagent}. Que tengas ${getPartOfDay("despedida")}`;
+    txt = `Muy amable por la información, procederemos a programarte la llamada para el ${time1} 📲 Gracias por utilizar nuestro chat. Ten en cuenta que para cualquier duda te puedes comunicar a la línea nacional 018000911008 o al chat de WhatsApp 3152333333. Recuerda que te atendió ${nomagent}. Que tengas ${getPartOfDay("despedida")}`;
     document.getElementById("Fechas").value = "yyyy-MM-dd";
 
   } else if (textoid == "ConfAg") {
@@ -1220,7 +1231,7 @@ if (planUsuario === "CANCELA OTRO OPERADOR") {
       txt = `¡Gracias por tu paciencia! 😊 
 Te confirmo que tu cita ha sido agendada para el ${Fecha} en la franja ${Franja} recuerda que si no puedes recibir el servicio personalmente puedes dejar una persona mayor de edad que verfiique y garantize la funcionalidad correcta del servicio para ello debes contar con los equipos necesarios (celular, computador o tv).
       
-Fue un gusto atenderte, gracias por usar nuestro chat de Movistar 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
+Fue un gusto atenderte, gracias por usar nuestro chat 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
 ⦁	📞 Línea nacional: 018000911008 
 ⦁	💬 WhatsApp: 3152333333 (opción 4 – Ventas)
 Recuerda que te atendió ${nomagent} ¡Que tengas ${getPartOfDay("despedida")}!`;
@@ -1306,7 +1317,7 @@ Además, si deseas, puedes agregar un número de contacto adicional para la inst
 ⦁ 👨‍💻 con tu asesor comercial de confianza
 ⦁ ☎️ Línea nacional: 018000911008 
 ⦁ 💬 WhatsApp 3152333333, opción 4 – Ventas 
-⦁ 🏢 O visitando un Centro de Experiencia Movistar
+⦁ 🏢 O visitando un Centro de Experiencia
 
 para el reintegro de tu pedido.
 
@@ -1345,7 +1356,7 @@ Recuerda que te atendió ${nomagent} ¡Que tengas ${getPartOfDay("despedida")}!`
   } else if (textoid === "Noval12"||textoid === "Noval" || textoid === "c" || textoid === "cancpoc" || textoid === "Planin" || textoid === "despDife" || textoid === "CanAg"||textoid === "nocont"||textoid === "cancpoc"||textoid === "Cande") {
     txt = document.getElementById(textoid).innerHTML + `
     
-Fue un gusto atenderte, gracias por usar nuestro chat de Movistar 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
+Fue un gusto atenderte, gracias por usar nuestro chat 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
 ⦁	📞 Línea nacional: 018000911008 
 ⦁	💬 WhatsApp: 3152333333 (opción 4 – Ventas)
 Recuerda que te atendió ${nomagent} ¡Que tengas ${getPartOfDay("despedida")}!`
