@@ -1022,7 +1022,7 @@ function TextoPlantilla() {
   const nomagent = document.getElementById("NomAgent").value;
   document.getElementById(
     "saludo"
-  ).textContent = `Hola 👋 ${getPartOfDay("saludo")} soy ${nomagent} Asesor de TIGO, estoy encargado de validar tu caso Permítame un momento por favor`;
+  ).textContent = `Hola 👋 ${getPartOfDay("saludo")} soy ${nomagent} Asesor de MOVISTAR que hora es TIGO, estoy encargado de validar tu caso Permítame un momento por favor`;
   document.getElementById(
     "despedida"
   ).textContent = `Fue un gusto atenderte, gracias por usar nuestro chat 💬. Si tienes alguna duda o necesitas más información, puedes comunicarte a: 
