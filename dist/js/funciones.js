@@ -675,7 +675,7 @@ function CopiarLLamada() {
   const contadores = document.getElementById("Cantco").value;
   incumplimiento = document.getElementById("incu").value;
   const time = formatearFecha(document.getElementById("Fecha2").value).replace("T", " a las ");
-  const numInt = document.getElementById("IntID").value;
+  const numInt = obtenerIdInteraccion(document.getElementById("IntID").value);
 
 
   let texto = ""
@@ -740,7 +740,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           }
 
            if (numInt) {
-            texto += `con la INTERACTION ID ${numInt},`;
+            texto += `con la INTERACTION ID ${numInt}, `;
           }
 
           texto +=`titular ${NomT} ${MotUsuario} `
@@ -797,7 +797,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
             texto += `No contesta, se marca al número ${NumTa} `;
           }
   if (numInt) {
-            texto += `con la INTERACTION ID ${numInt},`;
+            texto += `con la INTERACTION ID ${numInt}, `;
           }
 
           texto += ` titular ${NomT} ${MotUsuario} `
@@ -876,7 +876,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
             texto += `No contesta, se marca al número ${NumTa} `;
           }
            if (numInt) {
-            texto += `con la INTERACTION ID ${numInt},`;
+            texto += `con la INTERACTION ID ${numInt}, `;
           }
           
           
@@ -888,7 +888,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
             texto += `No contesta, se marca al número ${NumTa} `;
           }
             if (numInt) {
-            texto += `con la INTERACTION ID ${numInt},`;
+            texto += `con la INTERACTION ID ${numInt}, `;
           }
           
           
@@ -907,7 +907,7 @@ texto = `QT - ${mq1} ${MotTecnico} ${firma}.`;
           }
 
             if (numInt) {
-            texto += `con la INTERACTION ID ${numInt},`;
+            texto += `con la INTERACTION ID ${numInt}, `;
           }
         texto += ` Titular ${NomT} Indica que nos comuniquemos el día ${time}. ${MotUsuario} Gestiona ${firma} ${fecha}`;
        document.getElementById("Fechas").value = document.getElementById("Fecha2").value
@@ -2128,3 +2128,16 @@ function alertaSencilla(tipoAlert,e,textoq,icono){
 }
 
 const contiene = (texto, busqueda) => texto?.toLowerCase().includes(busqueda?.toLowerCase());
+
+
+
+function obtenerIdInteraccion(url) {
+  const clave = 'interactions/';
+  
+  if (!url.includes(clave)) {
+    return url.trim(); // Si no trae la URL completa, deja el texto tal cual
+  }
+
+  return url.split(clave)[1].trim();
+}
+
